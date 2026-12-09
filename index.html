@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client stories | Kunsoth AI</title>
+<meta name="description" content="Three small food businesses, and what Kunsoth AI took off their plates.">
+<meta property="og:title" content="Client stories | Kunsoth AI">
+<meta property="og:description" content="Three small food businesses, and what Kunsoth AI took off their plates.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://clients.kunsoth.ai/">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#0E0E0E;--white:#FFFFFF;--paper:#F7F7F7;--muted:#676767;--line:#141414;--hair:rgba(14,14,14,.14);
+    --display:'Inter Tight','Inter',system-ui,sans-serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--pad:clamp(16px,2.8vw,40px)}
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--white);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  p{margin:0}
+  h1,h2,h3,h4{margin:0;font-family:var(--display);font-weight:600;letter-spacing:-.04em;line-height:1.04;text-wrap:balance}
+  ::selection{background:var(--ink);color:var(--white)}
+  mark{background:var(--ink);color:var(--white);padding:0 .18em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .pad{padding-left:var(--pad);padding-right:var(--pad)}
+  .btn{display:inline-flex;align-items:center;font:500 14px/1 var(--sans);padding:14px 20px;border-radius:7px;border:1px solid var(--ink);transition:background .2s,color .2s;white-space:nowrap}
+  .btn-dark{background:var(--ink);color:var(--white)}
+  .btn-dark:hover{background:#2A2A2A}
+  .btn-light{background:var(--white);color:var(--ink);border-color:var(--white)}
+  a:focus-visible,button:focus-visible{outline:2px solid #8A8A8A;outline-offset:3px}
+
+  .nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:transform .35s ease}
+  .nav.hide{transform:translateY(-100%)}
+  .nav-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px}
+  .brand{display:inline-flex;align-items:center;gap:10px;font:600 18px/1 var(--display);letter-spacing:-.03em}
+  .kmark{width:26px;height:26px;display:block;flex:0 0 auto}
+  .links{display:flex;gap:36px;font-size:13.5px}
+  .links a,.foot nav a{opacity:.8}
+  .links a:hover,.foot nav a:hover{opacity:1}
+  .nav .btn{justify-self:end;padding:11px 18px;font-size:13px}
+
+  /* white reading column on graph paper, as on kunsoth.ai's articles */
+  .sheet{background-image:linear-gradient(to right,rgba(14,14,14,.12) 1px,transparent 1px),linear-gradient(to bottom,rgba(14,14,14,.12) 1px,transparent 1px);background-size:.5cm .5cm}
+  .page{--in:clamp(20px,5vw,64px);width:min(1160px,calc(100% - 2 * clamp(0px,4vw,48px)));margin:0 auto;background:var(--white);border-left:1px solid var(--line);border-right:1px solid var(--line)}
+  .head{padding:clamp(44px,6vw,80px) var(--in) clamp(36px,4.500vw,60px)}
+  .head h1{font-size:clamp(40px,5vw,64px)}
+  .head p{margin-top:16px;font:500 clamp(18px,1.6vw,21px)/1.45 var(--display);letter-spacing:-.015em;color:#333}
+
+  .story{border-top:1px solid var(--line);padding:clamp(40px,5vw,68px) var(--in) clamp(48px,6vw,84px);scroll-margin-top:0}
+  .story > h2{font-size:clamp(28px,3vw,40px)}
+  .kind{margin-bottom:10px;font-size:14px;line-height:1.4;color:var(--muted)}
+  .lead{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,3.4vw,44px);align-items:center;margin-top:clamp(22px,2.4vw,32px)}
+  .say h3{font-size:clamp(25px,2.5vw,33px);line-height:1.1}
+  .say p{margin-top:14px;font-size:16px;line-height:1.6;color:#222}
+
+  .vid{position:relative;border:1px solid var(--line);background:#E9E4DA}
+  .vid video{display:block;width:100%;aspect-ratio:16/9}
+  .go{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;cursor:pointer;color:var(--ink);font:inherit}
+  .go span{position:absolute;right:16px;bottom:16px;width:64px;height:64px;border-radius:50%;background:var(--ink);display:grid;place-items:center;transition:transform .25s ease}
+  .go i{margin-left:5px;border-left:18px solid var(--white);border-top:11px solid transparent;border-bottom:11px solid transparent}
+  .go b{position:absolute;left:12px;bottom:12px;padding:4px 8px;background:var(--ink);color:var(--white);font:400 13px/1.2 var(--sans)}
+  .go:hover span{transform:scale(1.08)}
+
+  .pull{display:flex;align-items:center;gap:clamp(18px,2.4vw,30px);margin:clamp(32px,3.6vw,48px) 0}
+  .pull blockquote{margin:0;font:600 clamp(25px,2.9vw,38px)/1.14 var(--display);letter-spacing:-.035em;text-wrap:balance}
+  .pull canvas{display:block;image-rendering:pixelated}
+  .cup{width:60px;height:78px;flex:0 0 auto}
+  .pull button{flex:0 0 auto;border:0;padding:0;background:none;cursor:pointer}
+  .cookie{width:88px;height:88px}
+
+  .box{border:1px solid var(--line)}
+
+
+  .secret{display:inline-flex;align-items:center;gap:.22em}
+  .redact{position:relative;display:inline-block;height:.78em;overflow:hidden;background:#BDBDBD}
+  .redact .fx{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+  .r1{width:2.4em}.r2{width:4.6em}
+  .letter{margin-top:clamp(22px,2.4vw,32px);padding:clamp(26px,4.6vw,60px) clamp(20px,5vw,64px);background:var(--white)}
+  .letter > *{margin-left:auto;margin-right:auto}
+  .letter h3{font-size:clamp(27px,3vw,38px);line-height:1.1;max-width:714px}
+  .letter p{margin-top:20px;font-size:18px;line-height:1.7;color:#222;max-width:714px}
+  .letter .end{margin-top:30px;padding-top:26px;border-top:1px solid var(--line);font:600 clamp(23px,2.5vw,31px)/1.25 var(--display);letter-spacing:-.035em;color:var(--ink)}
+  .letter:not(:has(h3)){margin-top:0}
+  .letter h4{max-width:714px;margin-top:38px;font-size:clamp(23px,2.2vw,28px);line-height:1.15}
+  .letter h4:first-child{margin-top:0}
+  .letter h4 + p{margin-top:12px}
+  .letter blockquote{max-width:714px;margin-top:32px;margin-bottom:0;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:600 clamp(24px,2.700vw,34px)/1.18 var(--display);letter-spacing:-.035em;text-wrap:balance}
+  .note{margin-top:14px;font-size:13.5px;color:var(--muted)}
+
+  .cta{background:var(--ink);color:var(--white);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:clamp(36px,4.500vw,60px) var(--in)}
+  .cta h2{font-size:clamp(27px,3vw,40px)}
+  footer{border-top:1px solid var(--line);padding-top:28px;background:var(--white)}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-bottom:24px;font-size:13.5px}
+  .foot nav{display:flex;gap:28px;flex-wrap:wrap}
+  .fine{padding-top:16px;padding-bottom:22px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--hair)}
+
+  @media (max-width:880px){
+    .links{display:none}
+    .nav-in{grid-template-columns:1fr auto}
+    .lead{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:640px){
+    .page{border:0;width:100%}
+    .go span{width:50px;height:50px;right:10px;bottom:10px}
+    .go i{border-left-width:14px;border-top-width:9px;border-bottom-width:9px;margin-left:4px}
+    .go b{left:8px;bottom:8px;font-size:12px}
+    .cookie{width:72px;height:72px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.nav,.go span{transition:none}}
+  .glitch{position:relative;display:inline-block}
+  .glitch::before,.glitch::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;opacity:0;white-space:nowrap;
+    background:linear-gradient(90deg,#FF4D7E,#FFB23F,#3FE08B,#3FB8FF,#B14DFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .glitch{animation:glBase 3.2s steps(1,end) infinite var(--gd,0s)}
+  .glitch::before{animation:glA 3.2s steps(1,end) infinite var(--gd,0s)}
+  .glitch::after{background:linear-gradient(90deg,#3FB8FF,#B14DFF,#FF4D7E,#FFB23F,#3FE08B);-webkit-background-clip:text;background-clip:text;animation:glB 3.2s steps(1,end) infinite var(--gd,0s)}
+  @keyframes glA{0%,78%,100%{opacity:0;transform:none;clip-path:none}79%{opacity:1;transform:translate(-5px,0);clip-path:inset(0 0 55% 0)}82%{opacity:1;transform:translate(4px,0);clip-path:inset(50% 0 0 0)}85%{opacity:1;transform:translate(-3px,1px);clip-path:inset(25% 0 35% 0)}88%{opacity:1;transform:translate(6px,0);clip-path:inset(0 0 70% 0)}90%{opacity:0}94%{opacity:1;transform:translate(-4px,0);clip-path:inset(60% 0 0 0)}96%{opacity:0}}
+  @keyframes glB{0%,79%,100%{opacity:0;transform:none;clip-path:none}80%{opacity:.9;transform:translate(5px,0);clip-path:inset(35% 0 20% 0)}83%{opacity:.9;transform:translate(-4px,-1px);clip-path:inset(0 0 60% 0)}86%{opacity:.9;transform:translate(3px,0);clip-path:inset(55% 0 5% 0)}89%{opacity:0}95%{opacity:.9;transform:translate(4px,0);clip-path:inset(10% 0 55% 0)}97%{opacity:0}}
+  @keyframes glBase{0%,79%,100%{transform:none}81%{transform:translateX(2px)}84%{transform:translateX(-2px) skewX(-8deg)}87%{transform:translateX(1px)}89%{transform:none}95%{transform:translateX(-1px) skewX(6deg)}97%{transform:none}}
+  .glitch.xl{animation-name:glBaseXL;animation-duration:4s}
+  .glitch.xl::before{animation-name:glAXL;animation-duration:4s}
+  .glitch.xl::after{animation-name:glBXL;animation-duration:4s}
+  .glitch.xl::before{-webkit-mask-image:repeating-linear-gradient(to bottom,#000 0 1px,transparent 1px 3px);mask-image:repeating-linear-gradient(to bottom,#000 0 1px,transparent 1px 3px)}
+  .glitch.xl::after{-webkit-mask-image:repeating-linear-gradient(to bottom,#000 0 1px,transparent 1px 4px);mask-image:repeating-linear-gradient(to bottom,#000 0 1px,transparent 1px 4px)}
+  @keyframes glAXL{0%,80%,100%{opacity:0;transform:none;clip-path:none}81%{opacity:1;transform:translate(-10px,0);-webkit-mask-position:0 0px;mask-position:0 0px;clip-path:inset(0 0 30% 0)}83%{opacity:1;transform:translate(8px,0);-webkit-mask-position:0 4px;mask-position:0 4px;clip-path:inset(20% 0 10% 0)}85%{opacity:1;transform:translate(-6px,0);-webkit-mask-position:0 7px;mask-position:0 7px;clip-path:inset(40% 0 0 0)}87%{opacity:1;transform:translate(12px,0);-webkit-mask-position:0 2px;mask-position:0 2px;clip-path:inset(8% 0 35% 0)}89%{opacity:0}96%{opacity:1;transform:translate(-8px,0);-webkit-mask-position:0 5px;mask-position:0 5px;clip-path:none}98%{opacity:0}}
+  @keyframes glBXL{0%,81%,100%{opacity:0;transform:none;clip-path:none}82%{opacity:.9;transform:translate(10px,0);-webkit-mask-position:0 3px;mask-position:0 3px;clip-path:inset(10% 0 20% 0)}84%{opacity:.9;transform:translate(-12px,0);-webkit-mask-position:0 1px;mask-position:0 1px;clip-path:inset(0 0 40% 0)}86%{opacity:.9;transform:translate(7px,0);-webkit-mask-position:0 5px;mask-position:0 5px;clip-path:inset(30% 0 0 0)}88%{opacity:0}97%{opacity:.9;transform:translate(9px,0);-webkit-mask-position:0 2px;mask-position:0 2px;clip-path:inset(15% 0 15% 0)}99%{opacity:0}}
+  @keyframes glBaseXL{0%,81%,100%{transform:none}83%{transform:translateX(3px)}86%{transform:translateX(-4px) skewX(-3deg)}89%{transform:none}97%{transform:translateX(-2px)}99%{transform:none}}
+  .story > h2 .glitch::before,.story > h2 .glitch::after{white-space:normal}
+  @media (prefers-reduced-motion:reduce){.glitch,.glitch::before,.glitch::after{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-in pad">
+    <a href="https://kunsoth.ai" class="brand" aria-label="Kunsoth AI home"><svg class="kmark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#0E0E0E"/><path d="M9.6 7.4v13.2 M19.6 7.4l-6.1 6.1 M15.3 15.1l4.6 5.5" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round"/></svg>Kunsoth AI</a>
+    <nav class="links" aria-label="Client stories"><a href="#john">Keys Koffee</a><a href="#kitchen">A New York kitchen</a><a href="#rosie">In the Black Cookie Company</a></nav>
+    <a href="https://calendar.app.google/sh82BkNKbLsos2jm6" class="btn btn-dark">Book a call</a>
+  </div>
+</header>
+
+<main class="sheet"><div class="page">
+
+  <header class="head">
+    <h1>Client stories</h1>
+    <p>Three small food businesses, and what we took off their plates.</p>
+  </header>
+
+  <article class="story" id="john">
+    <h2>John @ <span class="glitch xl" data-text="Keys Koffee">Keys Koffee</span></h2>
+    <div class="lead">
+      <div class="vid"><video playsinline preload="none" poster="media/john-keys-koffee.jpg" aria-label="John talks about working with Kunsoth AI. Captions are part of the video."><source src="media/john-keys-koffee.mp4" type="video/mp4"></video>
+        <button class="go" type="button" aria-label="Play John's video, 4:02"><span><i></i></span><b>4:02</b></button></div>
+      <div class="say">
+        <h3>45 meetings in 3 months. John just had to show up.</h3>
+        <p>Keys Koffee sells all-organic cold brew in a wide range of flavors, made with a patented brewing process and poured fresh from a countertop tap. John started it a few years ago, after more than 20 years of running his own beverage distribution business.</p>
+        <p>He believes in giving value first. He lets people try the equipment for a few weeks, so the coffee can speak for itself.</p>
+      </div>
+    </div>
+    <div class="pull"><canvas class="cup" aria-hidden="true"></canvas><blockquote>“It saved me all the legwork.”</blockquote></div>
+    <div class="box letter">
+      <h4>John does it all himself</h4>
+      <p>John loves being hands-on. He visits his clients, sets up the equipment, runs the demos, fixes what breaks and drives the truck. He enjoys being out there and meeting new people along the way.</p>
+      <p>But it’s hard to grow a business when you’re also the one delivering everything. Every hour John spent with a customer was an hour he couldn’t spend finding the next one. He knew AI could do that work while he was on the road. He just didn’t have the time or the training to set it up.</p>
+      <blockquote>So we gave that job to AI, and gave John the time back.</blockquote>
+      <h4>What we built</h4>
+      <p>We started by getting to know John’s product and the kinds of places that would enjoy it. We ran the email outreach by hand first, so we understood every step. Then we turned it into an AI workflow.</p>
+      <p>The AI finds local businesses that are a good fit, confirms who owns them, finds the right contact details and schedules the emails. People still make the decisions, answer the replies and look after the relationships. Each week, John told us how his demos went, and we used that to choose who to contact next.</p>
+      <p>Finding 500 contacts by hand took us 46.5 hours. The AI did it in 52 minutes.</p>
+      <h4>What changed for John</h4>
+      <p>In three months, we reached 1,699 local businesses and booked 45 meetings. The reply rate was 10.4%, about twice the industry average.</p>
+      <p>We set Fridays aside for demos. John would drive over, ask for someone by name, and they would be expecting him. He says it put a smile on his face.</p>
+      <p class="end">The result? One very happy John, and new customers who love his cold brew.</p>
+    </div>
+  </article>
+
+  <article class="story" id="kitchen">
+    <h2 aria-label="A founder at a New York kitchen, name withheld"><span class="secret" aria-hidden="true"><span class="redact r1" data-fx="bar"><canvas class="fx"></canvas></span>@<span class="redact r2" data-fx="bar"><canvas class="fx"></canvas></span>*</span></h2>
+    <div class="box letter">
+      <h3>The people who work hardest eat the worst lunch.</h3>
+      <p>It’s one o’clock in a New York office and nobody has looked up since nine. Lunch will be whatever arrives fastest. It will be heavy, it will be eaten over a keyboard, and by three everyone will feel it.</p>
+      <p>Our client started a kitchen because people who work that hard deserve better. Fresh food from nearby farms, cooked by someone who cares how your afternoon goes, and delivered with white-glove service.</p>
+      <p>That kind of care is hard to get across in an email from a stranger. So we used ChatGPT to help create marketing materials that showed the food and the service around it. AI sorted through thousands of companies to find the New York teams who’d welcome it most.</p>
+      <p>Then we asked them for nothing. Pick a breakfast or lunch your team would love, and we’ll bring it over, free.</p>
+      <p class="end">Within two days, <mark>eleven offices said yes.</mark></p>
+    </div>
+    <p class="note">*This client did not wish to be publicly identified.</p>
+  </article>
+
+  <article class="story" id="rosie">
+    <h2>Rosie @ <span class="glitch xl" data-text="In the Black Cookie Company">In the Black Cookie Company</span></h2>
+    <div class="lead">
+      <div class="vid"><video playsinline preload="none" poster="media/rosie-in-the-black-cookie.jpg" aria-label="Rosie talks about working with Kunsoth AI. Captions are part of the video."><source src="media/rosie-in-the-black-cookie.mp4" type="video/mp4"></video>
+        <button class="go" type="button" aria-label="Play Rosie's video, 3:40"><span><i></i></span><b>3:40</b></button></div>
+      <div class="say">
+        <h3>A business audit that ended in happy tears.</h3>
+        <p>Every December, Rosie’s wife Dina and her mother baked cookies for the people who had been good to them that year. In 2020, when the pandemic ended Rosie’s job as a chef, they turned that tradition into a business.</p>
+        <p>People loved the cookies. But Rosie was running everything alone, and six months and $10,000 with marketing agencies had changed nothing.</p>
+      </div>
+    </div>
+    <div class="pull"><button type="button" id="cookie-btn" aria-label="Take a bite of the cookie"><canvas class="cookie" aria-hidden="true"></canvas></button><blockquote>“They taught us. They built with us.”</blockquote></div>
+    <div class="box letter">
+      <h4>We started by listening</h4>
+      <p>Rosie had been let down by marketers before. So we spent the first month learning how the company really worked, from the orders and the finances to the emails and the website. We used ChatGPT to sift through our call logs and meeting summaries, so patterns stood out and no detail slipped through.</p>
+      <p>Then we sat down together and went through what we found. Everything was marked red, yellow or green, so Rosie could see what was working and what needed fixing first.</p>
+      <h4>Then we fixed things together</h4>
+      <p>We refreshed the website with ChatGPT’s help, so it reflects the joy and thoughtfulness Rosie puts into every box of cookies. We dropped the tools that weren’t earning their place and connected the few that were, so Rosie can follow the whole business end to end, from the first website visit to the final order.</p>
+      <p>The biggest surprise was email. 9 in 10 of the company’s emails were failing the security checks that keep messages out of spam. Within weeks, they were passing.</p>
+      <p>We also set up analytics, so Rosie could finally see who was visiting the website, and made a new product catalog, using AI for some of the pictures. We explained each step as we went, so the team could keep things running on their own.</p>
+      <h4>How ChatGPT helped Rosie find customers</h4>
+      <p>Rosie’s cookies are a great fit for stadiums, arenas and convention centers. The hard part is knowing who to call, because the food there is usually run by an outside company.</p>
+      <p>We used AI to sort through 954 people and work out who makes the food decisions at places like Dodger Stadium and the Rose Bowl. Dina started calling from our first list, and within weeks Santa Anita Park placed an order.</p>
+      <h4>What changed for Rosie</h4>
+      <p>Rosie now has a plan, numbers to make decisions with, and someone to call when something breaks.</p>
+      <p class="end">“This is the first time in the history of me owning this company where I feel like we have a clear and concise path.”</p>
+    </div>
+  </article>
+
+  <section class="cta">
+    <h2>What would you do with 250 extra hours?</h2>
+    <a href="https://calendar.app.google/sh82BkNKbLsos2jm6" class="btn btn-light">Book a call</a>
+  </section>
+</div></main>
+
+<footer>
+  <div class="foot pad">
+    <a href="https://kunsoth.ai" class="brand"><svg class="kmark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#0E0E0E"/><path d="M9.6 7.4v13.2 M19.6 7.4l-6.1 6.1 M15.3 15.1l4.6 5.5" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round"/></svg>Kunsoth AI</a>
+    <nav aria-label="Footer"><a href="#john">Keys Koffee</a><a href="#kitchen">A New York kitchen</a><a href="#rosie">In the Black Cookie Company</a><a href="https://kunsoth.ai">kunsoth.ai</a></nav>
+  </div>
+  <div class="fine pad">© <span id="yr">2026</span> Kunsoth AI</div>
+</footer>
+
+<script>
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  $("#yr").textContent = new Date().getFullYear();
+
+  // Nav hides on the way down and returns on the way up.
+  const nav = $("#nav"); let lastY = scrollY;
+  addEventListener("scroll", () => { const y = scrollY; if (Math.abs(y - lastY) > 4) { nav.classList.toggle("hide", y > lastY && y > 120); lastY = y; } }, { passive: true });
+  nav.addEventListener("focusin", () => nav.classList.remove("hide"));
+
+  // Videos: a play button first, then normal controls.
+  $$(".vid").forEach((v) => {
+    const m = $("video", v), b = $(".go", v);
+    b.addEventListener("click", () => { $$("video").forEach((o) => o !== m && o.pause()); b.remove(); m.controls = true; m.focus(); m.play(); });
+  });
+
+  const once = (el, fn, th = 0.4) => { const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { o.disconnect(); fn(); } }, { threshold: th }); o.observe(el); };
+  const tween = (ms, fn) => { let t0; const f = (t) => { t0 ??= t; const p = Math.min(1, (t - t0) / ms); fn(1 - Math.pow(1 - p, 3)); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+
+  // Company names glitch like the kunsoth.ai footer wordmark: held until on screen, then burst right away.
+  $$(".story > h2 .glitch").forEach((g) => {
+    if (calm || !g.getAnimations) return;
+    const anims = () => g.getAnimations({ subtree: true });
+    anims().forEach((a) => a.pause());
+    new IntersectionObserver(([e]) => { anims().forEach((a) => { if (e.isIntersecting) { a.currentTime = 3150; a.play(); } else a.pause(); }); }, { threshold: 0.6 }).observe(g);
+  });
+
+  // Pixel + glitch field behind the glow bands: dithered greys, slice jitter, occasional bursts.
+  function pixelField(host, o) {
+    const cv = host && host.querySelector(".fx");
+    if (!cv || !cv.getContext) return;
+    const ctx = cv.getContext("2d"), off = document.createElement("canvas"), octx = off.getContext("2d");
+    const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
+    const LV = [255, 240, 214, 168, 104, 38], n = LV.length - 1;
+    let cols = 1, rows = 1, img, seed, cw = 1, ch = 1, rx = o.rx, ry = o.ry, burstUntil = 0, nextBurst = o.firstBurst ?? 9000, last = 0, on = true;
+    // HSL (h in degrees, s/l 0..1) to RGB bytes.
+    const hsl = (h, sat, l) => {
+      const a = sat * Math.min(l, 1 - l), f = (m) => { const k = (m + h / 30) % 12; return 255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))); };
+      return [f(0), f(8), f(4)];
+    };
+    function size() {
+      const r = host.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2), narrow = innerWidth < 720, c = narrow ? 5 : 7;
+      rx = narrow ? o.rxN : o.rx; ry = narrow ? o.ryN : o.ry;
+      cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
+      cols = Math.max(1, Math.ceil(r.width / c)); rows = Math.max(1, Math.ceil(r.height / c));
+      off.width = cols; off.height = rows; img = octx.createImageData(cols, rows);
+      seed = new Float32Array(cols * rows).map(() => Math.random());
+      cw = cv.width / cols; ch = cv.height / rows;
+    }
+    function draw(t, still) {
+      const d = img.data, cx = 0.5 + Math.sin(t / 4200) * 0.07, drift = t * 0.018;
+      for (let y = 0; y < rows; y++) {
+        const dy = (y / rows - o.cy) / ry;
+        for (let x = 0; x < cols; x++) {
+          const dx = (x / cols - cx) / rx, p = y * cols + x, k = p * 4;
+          const v = o.flat != null ? o.flat * n : Math.pow(Math.min(1, Math.hypot(dx, dy)), o.gamma) * o.dark * n;
+          let i = Math.floor(v) + ((v % 1) > B[(y & 3) * 4 + (x & 3)] ? 1 : 0);
+          if (!still && Math.random() < o.noise) i += Math.random() < 0.5 ? -1 : 1;
+          i = Math.max(0, Math.min(n, i));
+          const g = LV[i];
+          if (i > 1 && i < n && seed[p] < o.rainbow) {
+            // Sparse shimmering rainbow pixels; hue sweeps across the band over time.
+            const c = hsl((x / cols * 320 + y / rows * 40 + drift + seed[p] * 40) % 360, 0.85, Math.min(0.82, 0.25 + (g / 255) * 0.6));
+            d[k] = c[0]; d[k + 1] = c[1]; d[k + 2] = c[2];
+          } else {
+            d[k] = d[k + 1] = d[k + 2] = g;
+          }
+          d[k + 3] = 255;
+        }
+      }
+      octx.putImageData(img, 0, 0);
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(off, 0, 0, cv.width, cv.height);
+      if (still) return;
+      if (t > nextBurst) { burstUntil = t + 80 + Math.random() * 60; nextBurst = t + (o.burstMin ?? 17500) + Math.random() * (o.burstSpan ?? 22500); }
+      const burst = t < burstUntil, slices = burst ? 1 + ((Math.random() * 2) | 0) : (Math.random() < (o.idle ?? 0.016) ? 1 : 0);
+      for (let k = 0; k < slices; k++) {
+        const sy = (Math.random() * rows) | 0, sh = 1 + ((Math.random() * (burst ? 2 : 1)) | 0);
+        const shift = (((Math.random() * 2 - 1) * (burst ? 4 : 2)) | 0) * cw;
+        ctx.drawImage(off, 0, sy, cols, sh, shift, sy * ch, cv.width, sh * ch);
+        // Tint the slice with a rainbow hue (keeps the slice's brightness).
+        ctx.globalCompositeOperation = "color";
+        ctx.fillStyle = `hsl(${(Math.random() * 360) | 0},90%,55%)`;
+        ctx.fillRect(0, sy * ch, cv.width, sh * ch);
+        if (burst && Math.random() < 0.03) {
+          ctx.globalCompositeOperation = "difference"; ctx.fillStyle = "#fff";
+          ctx.fillRect(((Math.random() * cols) | 0) * cw, sy * ch, (4 + ((Math.random() * 18) | 0)) * cw, sh * ch);
+        }
+        ctx.globalCompositeOperation = "source-over";
+      }
+    }
+    size();
+    if (calm) { draw(0, true); window.addEventListener("resize", () => { size(); draw(0, true); }); return; }
+    window.addEventListener("resize", size);
+    if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { on = e.isIntersecting; }).observe(host);
+    (function loop(t) { requestAnimationFrame(loop); if (!on || t - last < 70) return; last = t; draw(t, false); })(0);
+  }
+  $$('[data-fx="bar"]').forEach((h) => pixelField(h, { cy: 0.5, rx: 1, ry: 1, rxN: 1, ryN: 1, gamma: 1, dark: 1, flat: 0.68, noise: 0.08, rainbow: 0.3, idle: 0.12, firstBurst: 900, burstMin: 2200, burstSpan: 3200 }));
+
+  // Pixel art helper: draws fn(x, y, t) -> [r, g, b] or null on a small grid.
+  const hue = (h, l = 0.62) => { const a = 0.9 * Math.min(l, 1 - l), f = (m) => { const k = (m + (((h % 360) + 360) % 360) / 30) % 12; return 255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))); }; return [f(0), f(8), f(4)]; };
+  const BAY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16), grey = (g) => [g, g, g];
+  function art(cv, w, h, fn) {
+    cv.width = w; cv.height = h;
+    const c = cv.getContext("2d"), im = c.createImageData(w, h); let on = false, last = 0;
+    const draw = (t) => {
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const k = (y * w + x) * 4, p = fn(x, y, t); if (p) { im.data[k] = p[0]; im.data[k + 1] = p[1]; im.data[k + 2] = p[2]; } im.data[k + 3] = p ? 255 : 0; }
+      c.putImageData(im, 0, 0);
+    };
+    draw(0);
+    if (!calm) { new IntersectionObserver(([e]) => { on = e.isIntersecting; }).observe(cv); (function loop(t) { requestAnimationFrame(loop); if (on && t - last > 70) { last = t; draw(t); } })(0); }
+    return draw;
+  }
+  const rnd = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5; return s - Math.floor(s); };
+
+  // Cold brew that pours itself.
+  {
+    const cup = $(".cup"); let fill = calm ? 1 : 0;
+    art(cup, 26, 34, (x, y, t) => {
+      if (y < 12 && Math.abs(x - (19.500 - y * 0.42)) < 1) return grey(14);
+      if (y === 0 && x > 19 && x < 25) return grey(14);
+      const top = 9, bot = 33, k = (y - top) / (bot - top), l = 2 + k * 4, r = 23 - k * 4;
+      if (y < top || x < l - 0.5 || x > r + 0.5) return null;
+      if (x < l + 0.5 || x > r - 0.5 || y === bot || y === top) return grey(14);
+      const level = bot - fill * 20 + Math.sin(t / 420 + x * 0.6) * 0.6 * (fill > 0.05 ? 1 : 0);
+      if (y < level) return grey(255);
+      const bob = Math.round(Math.sin(t / 600)), ice = (a, b) => x >= a && x < a + 5 && y >= b + bob && y < b + 5 + bob;
+      if (fill > 0.9 && (ice(6, 14) || ice(13, 16))) return (x + y) % 5 ? grey(240) : grey(200);
+      const rise = y + t / 160; if (rnd(x, Math.floor(rise)) < 0.07) return hue(x * 15 + t * 0.05);
+      return (1 - k) * 0.7 > BAY[(y & 3) * 4 + (x & 3)] ? grey(104) : grey(38);
+    });
+    if (!calm) once(cup, () => tween(2600, (p) => { fill = p; }), 0.5);
+  }
+
+  // A cookie you can eat.
+  {
+    const cv = $(".cookie"), btn = $("#cookie-btn"), N = 44, R = 19; let bites = [], crumbs = [], redraw;
+    const chips = [[15, 14], [26, 11], [31, 21], [21, 22], [12, 25], [25, 31], [16, 33], [33, 29], [20, 7], [8, 18]];
+    const eaten = (x, y) => bites.length >= 8 || bites.some(([a, b]) => Math.hypot(x - a, y - b) < 6.2 || Math.hypot(x - a - 5, y - b - 3) < 3.8 || Math.hypot(x - a + 4, y - b + 5) < 3.8);
+    redraw = art(cv, N, N, (x, y, t) => {
+      for (const c of crumbs) { const s = (t - c.t) / 1000; if (s < 1.2 && Math.abs(x - (c.x + c.vx * s)) < 0.6 && Math.abs(y - (c.y + c.vy * s + 46 * s * s)) < 0.6) return c.c; }
+      const dx = x - 21.500, dy = y - 21.500, d = Math.hypot(dx, dy), edge = R + Math.sin(Math.atan2(dy, dx) * 5 + 0.6) * 0.3;
+      if (d > edge || eaten(x, y)) return null;
+      for (const [a, b] of chips) if (x >= a && x < a + 3 && y >= b && y < b + 3) return hue(a * 9 + b * 6 + t * 0.06 + (x - a) * 14);
+      if (d > edge - 1.2) return grey(14);
+      return 0.5 - (dx + dy) / 46 > BAY[(y & 3) * 4 + (x & 3)] ? grey(86) : grey(38);
+    });
+    btn.addEventListener("click", (e) => {
+      if (bites.length >= 8) return;
+      const r = cv.getBoundingClientRect(); let x = (e.clientX - r.left) / r.width * N, y = (e.clientY - r.top) / r.height * N;
+      const solid = () => Math.hypot(x - 21.500, y - 21.500) < R && !eaten(x, y);
+      for (let i = 0; i < 300 && (!e.detail || !solid()); i++) { x = Math.random() * N; y = Math.random() * N; if (solid()) break; }
+      const now = performance.now(); crumbs = Array.from({ length: 16 }, () => ({ t: now, x, y, vx: (Math.random() - 0.5) * 34, vy: -Math.random() * 22, c: Math.random() < 0.4 ? hue(Math.random() * 360) : grey(38) }));
+      bites.push([x, y]);
+      if (calm) redraw(0);
+      if (bites.length >= 8) setTimeout(() => { bites = []; if (calm) redraw(0); }, 2200);
+    });
+  }
+
+</script>
+</body>
+</html>
